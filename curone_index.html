@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#1a3a5c">
+<title>Curone – Materiaalilaskuri</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Syne:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #1a3a5c;
+    --navy-light: #234d78;
+    --orange: #e8821a;
+    --orange-light: #f5a24a;
+    --bg: #f0f2f5;
+    --card: #ffffff;
+    --text: #111827;
+    --muted: #6b7280;
+    --border: #e5e7eb;
+    --green: #059669;
+    --green-bg: #ecfdf5;
+    --radius: 16px;
+    --radius-sm: 10px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding-bottom: 40px;
+  }
+
+  /* HEADER */
+  .header {
+    background: var(--navy);
+    padding: 20px 20px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 20px rgba(26,58,92,0.3);
+  }
+  .header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .logo-mark {
+    width: 36px;
+    height: 36px;
+    background: var(--orange);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    color: white;
+    font-size: 16px;
+    letter-spacing: -1px;
+    flex-shrink: 0;
+  }
+  .logo-text {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    color: white;
+    font-size: 15px;
+    line-height: 1.2;
+  }
+  .logo-sub {
+    font-family: 'Inter', sans-serif;
+    font-weight: 400;
+    font-size: 11px;
+    color: rgba(255,255,255,0.55);
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+
+  /* TABS */
+  .tabs {
+    display: flex;
+    gap: 2px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 0;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab {
+    flex-shrink: 0;
+    padding: 10px 14px;
+    border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.55);
+    background: transparent;
+    border: none;
+    transition: all 0.2s;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .tab:hover { color: rgba(255,255,255,0.85); }
+  .tab.active {
+    background: var(--bg);
+    color: var(--navy);
+    font-weight: 700;
+  }
+  .tab .tab-icon { font-size: 14px; }
+
+  /* CONTENT */
+  .content { padding: 20px 16px; max-width: 600px; margin: 0 auto; }
+
+  /* CALCULATOR CARD */
+  .calc-header {
+    background: var(--navy);
+    border-radius: var(--radius) var(--radius) 0 0;
+    padding: 18px 20px;
+    color: white;
+  }
+  .calc-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 20px;
+    margin-bottom: 4px;
+  }
+  .calc-desc {
+    font-size: 13px;
+    color: rgba(255,255,255,0.6);
+  }
+
+  /* INPUTS */
+  .inputs-section {
+    background: var(--card);
+    padding: 20px;
+    border-left: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+  }
+  .section-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--muted);
+    margin-bottom: 14px;
+  }
+  .input-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .input-group.full { grid-column: 1 / -1; }
+  .input-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+  .input-wrap {
+    display: flex;
+    align-items: center;
+    background: var(--bg);
+    border-radius: var(--radius-sm);
+    border: 2px solid transparent;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+  .input-wrap:focus-within { border-color: var(--orange); }
+  .input-wrap input {
+    flex: 1;
+    padding: 11px 12px;
+    border: none;
+    background: transparent;
+    font-family: 'DM Mono', monospace;
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--text);
+    width: 100%;
+    outline: none;
+  }
+  .input-unit {
+    padding: 0 12px 0 4px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  /* STEPPER for integer inputs */
+  .stepper {
+    display: flex;
+    align-items: center;
+    background: var(--bg);
+    border-radius: var(--radius-sm);
+    border: 2px solid transparent;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+  .stepper:focus-within { border-color: var(--orange); }
+  .step-btn {
+    width: 40px;
+    height: 44px;
+    background: none;
+    border: none;
+    font-size: 20px;
+    color: var(--navy);
+    cursor: pointer;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.15s;
+    font-weight: 600;
+  }
+  .step-btn:active { background: rgba(0,0,0,0.06); }
+  .step-val {
+    flex: 1;
+    text-align: center;
+    font-family: 'DM Mono', monospace;
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--text);
+  }
+  .step-unit {
+    padding: 0 10px 0 0;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+
+  /* CALCULATE BUTTON */
+  .calc-btn-wrap {
+    background: var(--card);
+    padding: 0 20px 20px;
+    border-left: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+  }
+  .calc-btn {
+    width: 100%;
+    padding: 15px;
+    background: var(--orange);
+    border: none;
+    border-radius: var(--radius-sm);
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    color: white;
+    cursor: pointer;
+    letter-spacing: 0.3px;
+    transition: background 0.2s, transform 0.1s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  .calc-btn:active { background: #c96e10; transform: scale(0.99); }
+
+  /* RESULTS */
+  .results-section {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-top: none;
+    border-radius: 0 0 var(--radius) var(--radius);
+    overflow: hidden;
+  }
+  .results-header {
+    background: var(--green-bg);
+    border-bottom: 1px solid #d1fae5;
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .results-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--green);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .share-btn {
+    background: none;
+    border: 1.5px solid var(--green);
+    border-radius: 20px;
+    padding: 5px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--green);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    transition: all 0.2s;
+  }
+  .share-btn:active { background: var(--green); color: white; }
+
+  /* DIMENSIONS SUMMARY */
+  .dims-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .dim-cell {
+    background: #f9fafb;
+    padding: 12px 14px;
+    text-align: center;
+  }
+  .dim-val {
+    font-family: 'DM Mono', monospace;
+    font-weight: 500;
+    font-size: 18px;
+    color: var(--navy);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .dim-lbl {
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--muted);
+  }
+
+  /* MATERIAL ROWS */
+  .material-row {
+    display: flex;
+    align-items: center;
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--border);
+    gap: 12px;
+    transition: background 0.15s;
+  }
+  .material-row:last-child { border-bottom: none; }
+  .material-row:active { background: #f9fafb; }
+  .mat-name {
+    flex: 1;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text);
+    line-height: 1.3;
+  }
+  .mat-amounts {
+    text-align: right;
+    flex-shrink: 0;
+  }
+  .mat-kg {
+    font-family: 'DM Mono', monospace;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--navy);
+  }
+  .mat-packs {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--orange);
+    margin-top: 2px;
+  }
+
+  /* EMPTY STATE */
+  .empty-state {
+    padding: 40px 20px;
+    text-align: center;
+    color: var(--muted);
+    border-radius: 0 0 var(--radius) var(--radius);
+    border: 1px solid var(--border);
+    border-top: none;
+  }
+  .empty-icon { font-size: 36px; margin-bottom: 12px; }
+  .empty-text { font-size: 14px; }
+
+  /* PANEELI SPECIAL */
+  .paneeli-note {
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    border-radius: var(--radius-sm);
+    padding: 12px 14px;
+    font-size: 12px;
+    color: #92400e;
+    margin: 16px 20px;
+    line-height: 1.5;
+  }
+
+  /* TOAST */
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(80px);
+    background: var(--navy);
+    color: white;
+    padding: 12px 24px;
+    border-radius: 30px;
+    font-size: 14px;
+    font-weight: 600;
+    z-index: 999;
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    box-shadow: 0 8px 30px rgba(0,0,0,0.25);
+    white-space: nowrap;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  /* RESPONSIVE */
+  @media (max-width: 380px) {
+    .input-grid { grid-template-columns: 1fr; }
+    .input-group.full { grid-column: 1; }
+    .dims-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-top">
+    <div class="logo">
+      <div class="logo-mark">RC</div>
+      <div>
+        <div class="logo-text">Rakennus Curone</div>
+        <div class="logo-sub">Materiaalilaskuri</div>
+      </div>
+    </div>
+  </div>
+  <div class="tabs" id="tabs"></div>
+</div>
+
+<div class="content" id="content"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+// ── DATA LOAD ──────────────────────────────────────────────────────────────
+async function loadData() {
+  try {
+    const r = await fetch('data.json');
+    return await r.json();
+  } catch(e) {
+    // Fallback: inline data if fetch fails (same origin issues in dev)
+    return INLINE_DATA;
+  }
+}
+
+// ── FORMULA ENGINE ─────────────────────────────────────────────────────────
+function evalFormula(formula, vars) {
+  // Safe eval with only math and vars
+  const keys = Object.keys(vars);
+  const vals = Object.values(vars);
+  try {
+    return new Function(...keys, `"use strict"; return Math.max(0, ${formula});`)(...vals);
+  } catch(e) {
+    return 0;
+  }
+}
+
+function buildVars(inputs, values) {
+  const v = {};
+  inputs.forEach(inp => { v[inp.id] = parseFloat(values[inp.id]) || 0; });
+  // Derived
+  const s = v.syvyys || v.pituus || 0;
+  const l = v.leveys || 0;
+  const k = v.korkeus || 0;
+  const hukka = v.hukka || 0;
+  const hk = 1 + hukka / 100;
+
+  v.lattia = s * l;
+  v.seinat = 2 * (s + l) * k;
+  v.piiri = 2 * (s + l);
+  v.kaikki = v.lattia + v.seinat;
+  v.lattia_hukalla = v.lattia * hk;
+  v.seinat_hukalla = v.seinat * hk;
+  v.kaikki_hukalla = v.kaikki * hk;
+  v.nauha_liitos = v.piiri;
+  v.nauha_kulmat = (v.kulmat || 0) * k;
+  v.nauha_yht = v.nauha_liitos + v.nauha_kulmat;
+  v.silikon_jm = v.nauha_yht;
+
+  // Paneeli
+  const aukot = v.aukot || 0;
+  const paneeliala = Math.max(0, v.seinat - aukot) * hk;
+  v.paneeli_jm_95  = paneeliala / 0.095;
+  v.paneeli_jm_120 = paneeliala / 0.120;
+  v.paneeli_jm_145 = paneeliala / 0.145;
+
+  // Maali
+  const seinaala_netto = Math.max(0, v.seinat - (v.aukot || 0));
+  v.seinaala_netto = seinaala_netto;
+  v.kattoala = s * l;
+  v.kerrokset = v.kerrokset || 2;
+
+  return v;
+}
+
+function getDims(inputs, values) {
+  const v = buildVars(inputs, values);
+  const s = v.syvyys || v.pituus || 0;
+  const l = v.leveys || 0;
+  const k = v.korkeus || 0;
+  const dims = [];
+  if (s && l) {
+    dims.push({ val: (s * l).toFixed(1), lbl: 'Lattia m²' });
+    dims.push({ val: (2*(s+l)*k).toFixed(1), lbl: 'Seinät m²' });
+    dims.push({ val: ((s*l + 2*(s+l)*k)).toFixed(1), lbl: 'Yhteensä m²' });
+  } else if (v.seinaala !== undefined) {
+    dims.push({ val: v.seinaala.toFixed(1), lbl: 'Seinät m²' });
+    dims.push({ val: v.lattiaala.toFixed(1), lbl: 'Lattia m²' });
+    dims.push({ val: (v.seinaala + v.lattiaala).toFixed(1), lbl: 'Yhteensä m²' });
+  }
+  return dims;
+}
+
+// ── RENDER ─────────────────────────────────────────────────────────────────
+let APP_DATA = null;
+let activeCalc = 0;
+let calcValues = {};
+
+function initValues(calc) {
+  const v = {};
+  calc.inputs.forEach(inp => { v[inp.id] = inp.default; });
+  return v;
+}
+
+function isInteger(inp) {
+  return inp.step === 1 && ['kpl'].includes(inp.unit);
+}
+
+function renderTabs() {
+  const tabs = document.getElementById('tabs');
+  tabs.innerHTML = APP_DATA.calculators.map((c, i) =>
+    `<button class="tab ${i === activeCalc ? 'active' : ''}" onclick="switchCalc(${i})">
+      <span class="tab-icon">${c.icon}</span>${c.name}
+    </button>`
+  ).join('');
+}
+
+function renderCalc() {
+  const calc = APP_DATA.calculators[activeCalc];
+  if (!calcValues[activeCalc]) calcValues[activeCalc] = initValues(calc);
+  const vals = calcValues[activeCalc];
+
+  const inputsHtml = calc.inputs.map(inp => {
+    const full = inp.id === 'hukka' || inp.id === 'aukot' ? 'full' : '';
+    if (isInteger(inp)) {
+      return `<div class="input-group ${full}">
+        <div class="input-label">${inp.label}</div>
+        <div class="stepper">
+          <button class="step-btn" onclick="step('${inp.id}', -1)">−</button>
+          <span class="step-val" id="sv_${inp.id}">${vals[inp.id]}</span>
+          <span class="step-unit">${inp.unit}</span>
+          <button class="step-btn" onclick="step('${inp.id}', 1)">+</button>
+        </div>
+      </div>`;
+    }
+    return `<div class="input-group ${full}">
+      <div class="input-label">${inp.label}</div>
+      <div class="input-wrap">
+        <input type="number" inputmode="decimal" id="inp_${inp.id}"
+          value="${vals[inp.id]}" step="${inp.step}"
+          onchange="updateVal('${inp.id}', this.value)"
+          oninput="updateVal('${inp.id}', this.value)">
+        <span class="input-unit">${inp.unit}</span>
+      </div>
+    </div>`;
+  }).join('');
+
+  const resultsHtml = renderResults(calc, vals);
+
+  document.getElementById('content').innerHTML = `
+    <div class="calc-header">
+      <div class="calc-title">${calc.icon} ${calc.name}</div>
+      <div class="calc-desc">${calc.description}</div>
+    </div>
+    <div class="inputs-section">
+      <div class="section-label">Mitat ja tiedot</div>
+      <div class="input-grid">${inputsHtml}</div>
+    </div>
+    <div class="calc-btn-wrap">
+      <button class="calc-btn" onclick="calculate()">
+        ⚡ Laske materiaalimäärät
+      </button>
+    </div>
+    <div id="results">${resultsHtml}</div>
+  `;
+}
+
+function renderResults(calc, vals) {
+  const vars = buildVars(calc.inputs, vals);
+  const dims = getDims(calc.inputs, vals);
+
+  const dimsHtml = dims.length ? `
+    <div class="dims-grid">
+      ${dims.map(d => `<div class="dim-cell">
+        <div class="dim-val">${d.val}</div>
+        <div class="dim-lbl">${d.lbl}</div>
+      </div>`).join('')}
+    </div>` : '';
+
+  const rows = calc.materials.map(mat => {
+    const raw = evalFormula(mat.formula, vars);
+    const packs = Math.ceil(raw / mat.pack);
+    const rawFmt = raw < 10 ? raw.toFixed(1) : Math.round(raw);
+    return `<div class="material-row">
+      <div class="mat-name">${mat.name}</div>
+      <div class="mat-amounts">
+        <div class="mat-kg">${rawFmt} ${mat.unit}</div>
+        <div class="mat-packs">↑ ${packs} × ${mat.pack_unit}</div>
+      </div>
+    </div>`;
+  }).join('');
+
+  // Paneeli note
+  const paneelNote = calc.id === 'paneeli' ? `
+    <div class="paneeli-note">
+      ℹ️ Paneelien hyötyleveys: 95 mm = 0,095 m, 120 mm = 0,120 m, 145 mm = 0,145 m.
+      Hukka (${vals.hukka || 10} %) sisältyy laskelmaan. Tarkista myymälän myyntipituudet.
+    </div>` : '';
+
+  return `<div class="results-section">
+    <div class="results-header">
+      <span class="results-title">✓ Materiaalimäärät</span>
+      <button class="share-btn" onclick="shareResults()">⬆ Jaa</button>
+    </div>
+    ${dimsHtml}
+    ${paneelNote}
+    ${rows}
+  </div>`;
+}
+
+// ── ACTIONS ────────────────────────────────────────────────────────────────
+function switchCalc(i) {
+  activeCalc = i;
+  renderTabs();
+  renderCalc();
+  window.scrollTo(0, 0);
+}
+
+function updateVal(id, val) {
+  calcValues[activeCalc][id] = parseFloat(val) || 0;
+}
+
+function step(id, delta) {
+  const calc = APP_DATA.calculators[activeCalc];
+  const inp = calc.inputs.find(i => i.id === id);
+  const min = 0;
+  const cur = calcValues[activeCalc][id] || 0;
+  const next = Math.max(min, cur + delta);
+  calcValues[activeCalc][id] = next;
+  const el = document.getElementById('sv_' + id);
+  if (el) el.textContent = next;
+}
+
+function calculate() {
+  const calc = APP_DATA.calculators[activeCalc];
+  const vals = calcValues[activeCalc];
+  // Sync input fields to values
+  calc.inputs.forEach(inp => {
+    const el = document.getElementById('inp_' + inp.id);
+    if (el) vals[inp.id] = parseFloat(el.value) || 0;
+  });
+  document.getElementById('results').innerHTML = renderResults(calc, vals);
+  document.getElementById('results').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function shareResults() {
+  const calc = APP_DATA.calculators[activeCalc];
+  const vals = calcValues[activeCalc];
+  const vars = buildVars(calc.inputs, vals);
+
+  let text = `Rakennus Curone Oy – ${calc.name}\n`;
+  text += `${'─'.repeat(32)}\n`;
+
+  const dims = getDims(calc.inputs, vals);
+  dims.forEach(d => { text += `${d.lbl}: ${d.val}\n`; });
+  if (dims.length) text += '\n';
+
+  calc.materials.forEach(mat => {
+    const raw = evalFormula(mat.formula, vars);
+    const packs = Math.ceil(raw / mat.pack);
+    const rawFmt = raw < 10 ? raw.toFixed(1) : Math.round(raw);
+    text += `${mat.name}\n  → ${rawFmt} ${mat.unit}  (${packs} × ${mat.pack_unit})\n`;
+  });
+
+  text += `\nLaskettu: ${new Date().toLocaleDateString('fi-FI')}`;
+
+  if (navigator.share) {
+    navigator.share({ title: 'Curone – ' + calc.name, text }).catch(() => {});
+  } else if (navigator.clipboard) {
+    navigator.clipboard.writeText(text).then(() => showToast('📋 Kopioitu leikepöydälle'));
+  } else {
+    showToast('Jaa ei tuettu tällä laitteella');
+  }
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+// ── INIT ───────────────────────────────────────────────────────────────────
+loadData().then(data => {
+  APP_DATA = data;
+  renderTabs();
+  renderCalc();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,121 @@
+{
+  "company": {
+    "name": "Rakennus Curone Oy",
+    "color_primary": "#1a3a5c",
+    "color_accent": "#e8821a"
+  },
+  "calculators": [
+    {
+      "id": "ardex",
+      "name": "Ardex-järjestelmä",
+      "icon": "🔵",
+      "description": "Kylpyhuone – vesieriste, tasoite, laasti",
+      "inputs": [
+        {"id": "syvyys", "label": "Huoneen syvyys", "unit": "m", "default": 2.5, "step": 0.1},
+        {"id": "leveys", "label": "Huoneen leveys", "unit": "m", "default": 1.8, "step": 0.1},
+        {"id": "korkeus", "label": "Seinien korkeus", "unit": "m", "default": 2.4, "step": 0.1},
+        {"id": "kaivot", "label": "Kaivojen lkm", "unit": "kpl", "default": 1, "step": 1},
+        {"id": "suihkut", "label": "Suihkujen lkm", "unit": "kpl", "default": 1, "step": 1},
+        {"id": "kulmat", "label": "Seinäkulmien lkm", "unit": "kpl", "default": 4, "step": 1},
+        {"id": "hukka", "label": "Hukkaprosentti", "unit": "%", "default": 7, "step": 1}
+      ],
+      "materials": [
+        {"name": "Ardex 950 seinätasoite", "formula": "seinat_hukalla * 15", "unit": "kg", "pack": 25, "pack_unit": "kg säkki"},
+        {"name": "Ardex K75 lattiatasoite", "formula": "lattia_hukalla * 25.5", "unit": "kg", "pack": 25, "pack_unit": "kg säkki"},
+        {"name": "Ardex A45 tartuntalaasti", "formula": "kaikki_hukalla * 0.1 * 25", "unit": "kg", "pack": 25, "pack_unit": "kg säkki"},
+        {"name": "Ardex S1k vesieriste", "formula": "kaikki_hukalla * 1.5", "unit": "kg", "pack": 15, "pack_unit": "kg ämpäri"},
+        {"name": "Ardex P51 Primer", "formula": "kaikki_hukalla * 0.25", "unit": "l", "pack": 10, "pack_unit": "l kanisteri"},
+        {"name": "Ardex X77 kiinnityslaasti", "formula": "kaikki_hukalla * 6", "unit": "kg", "pack": 25, "pack_unit": "kg säkki"},
+        {"name": "Ardex G10 saumalaasti", "formula": "kaikki_hukalla * 0.9", "unit": "kg", "pack": 10, "pack_unit": "kg pakkaus"},
+        {"name": "Vahvikenauha", "formula": "nauha_yht", "unit": "jm", "pack": 50, "pack_unit": "m rulla"},
+        {"name": "Kaivovahvike", "formula": "kaivot", "unit": "kpl", "pack": 1, "pack_unit": "kpl"},
+        {"name": "Läpivientikappale", "formula": "suihkut * 2", "unit": "kpl", "pack": 1, "pack_unit": "kpl"},
+        {"name": "Pikabetoni (kaivovalu)", "formula": "1", "unit": "säkki", "pack": 1, "pack_unit": "säkki"},
+        {"name": "Silikon", "formula": "silikon_jm / 4", "unit": "tuubia", "pack": 1, "pack_unit": "tuubi"}
+      ]
+    },
+    {
+      "id": "fescon",
+      "name": "Fescon-järjestelmä",
+      "icon": "🟠",
+      "description": "Kylpyhuone – VTT-sertifioitu vedeneristys",
+      "inputs": [
+        {"id": "syvyys", "label": "Huoneen syvyys", "unit": "m", "default": 2.5, "step": 0.1},
+        {"id": "leveys", "label": "Huoneen leveys", "unit": "m", "default": 1.8, "step": 0.1},
+        {"id": "korkeus", "label": "Seinien korkeus", "unit": "m", "default": 2.4, "step": 0.1},
+        {"id": "kaivot", "label": "Kaivojen lkm", "unit": "kpl", "default": 1, "step": 1},
+        {"id": "suihkut", "label": "Suihkujen lkm", "unit": "kpl", "default": 1, "step": 1},
+        {"id": "kulmat", "label": "Seinäkulmien lkm", "unit": "kpl", "default": 4, "step": 1},
+        {"id": "hukka", "label": "Hukkaprosentti", "unit": "%", "default": 7, "step": 1}
+      ],
+      "materials": [
+        {"name": "Märkätilatasoite WTT – seinät", "formula": "seinat_hukalla * 12", "unit": "kg", "pack": 20, "pack_unit": "kg säkki"},
+        {"name": "Lattiatasoite LT 4000", "formula": "lattia_hukalla * 27", "unit": "kg", "pack": 25, "pack_unit": "kg säkki"},
+        {"name": "Tartuntapohjuste", "formula": "kaikki_hukalla * 0.1", "unit": "l", "pack": 10, "pack_unit": "l kanisteri"},
+        {"name": "Vedeneriste – seinät (0,7 l/m²)", "formula": "seinat_hukalla * 0.7", "unit": "l", "pack": 12, "pack_unit": "l purkki"},
+        {"name": "Vedeneriste – lattia (1,0 l/m²)", "formula": "lattia_hukalla * 1.0", "unit": "l", "pack": 12, "pack_unit": "l purkki"},
+        {"name": "Saneerauslaasti SS2 – kiinnityslaasti", "formula": "kaikki_hukalla * 6", "unit": "kg", "pack": 20, "pack_unit": "kg säkki"},
+        {"name": "Laattasaumalaasti SML", "formula": "kaikki_hukalla * 0.7", "unit": "kg", "pack": 15, "pack_unit": "kg pakkaus"},
+        {"name": "Vedeneristysnauha", "formula": "nauha_yht", "unit": "jm", "pack": 25, "pack_unit": "m rulla"},
+        {"name": "Kaivolaippa 300×300 kuitu", "formula": "kaivot * 2", "unit": "kpl", "pack": 1, "pack_unit": "kpl"},
+        {"name": "Läpivientinauha (suihku)", "formula": "suihkut * 2", "unit": "kpl", "pack": 1, "pack_unit": "kpl"},
+        {"name": "Pikabetoni (kaivovalu)", "formula": "1", "unit": "säkki", "pack": 1, "pack_unit": "säkki"},
+        {"name": "Saniteettisilikoni", "formula": "silikon_jm / 4", "unit": "tuubia", "pack": 1, "pack_unit": "tuubi"}
+      ]
+    },
+    {
+      "id": "paneeli",
+      "name": "Paneelimenekki",
+      "icon": "🪵",
+      "description": "Sisäpaneeli – kolme leveyttä",
+      "inputs": [
+        {"id": "pituus", "label": "Tilan pituus", "unit": "m", "default": 4.0, "step": 0.1},
+        {"id": "leveys", "label": "Tilan leveys", "unit": "m", "default": 3.0, "step": 0.1},
+        {"id": "korkeus", "label": "Paneloitava korkeus", "unit": "m", "default": 2.4, "step": 0.1},
+        {"id": "aukot", "label": "Aukkojen pinta-ala (ovet/ikkunat)", "unit": "m²", "default": 0, "step": 0.1},
+        {"id": "hukka", "label": "Hukkaprosentti", "unit": "%", "default": 10, "step": 1}
+      ],
+      "materials": [
+        {"name": "Paneeli 95 mm – tarvittava määrä", "formula": "paneeli_jm_95", "unit": "jm", "pack": 1, "pack_unit": "jm"},
+        {"name": "Paneeli 120 mm – tarvittava määrä", "formula": "paneeli_jm_120", "unit": "jm", "pack": 1, "pack_unit": "jm"},
+        {"name": "Paneeli 145 mm – tarvittava määrä", "formula": "paneeli_jm_145", "unit": "jm", "pack": 1, "pack_unit": "jm"}
+      ]
+    },
+    {
+      "id": "maali",
+      "name": "Maalimenekki",
+      "icon": "🎨",
+      "description": "Sisämaali – seinät ja katto",
+      "inputs": [
+        {"id": "pituus", "label": "Huoneen pituus", "unit": "m", "default": 4.0, "step": 0.1},
+        {"id": "leveys", "label": "Huoneen leveys", "unit": "m", "default": 3.0, "step": 0.1},
+        {"id": "korkeus", "label": "Korkeus", "unit": "m", "default": 2.5, "step": 0.1},
+        {"id": "aukot", "label": "Aukkojen pinta-ala (ovet/ikkunat)", "unit": "m²", "default": 4.0, "step": 0.1},
+        {"id": "kerrokset", "label": "Maalauskerroksia", "unit": "kpl", "default": 2, "step": 1}
+      ],
+      "materials": [
+        {"name": "Sisämaali – seinät", "formula": "seinaala_netto * kerrokset / 8", "unit": "l", "pack": 10, "pack_unit": "l purkki"},
+        {"name": "Sisämaali – katto", "formula": "kattoala * kerrokset / 8", "unit": "l", "pack": 10, "pack_unit": "l purkki"}
+      ]
+    },
+    {
+      "id": "tasoite",
+      "name": "Tasoitemenekki",
+      "icon": "🔲",
+      "description": "Seinä- ja lattiatasoitteet",
+      "inputs": [
+        {"id": "seinaala", "label": "Seinäpinta-ala", "unit": "m²", "default": 30, "step": 1},
+        {"id": "lattiaala", "label": "Lattiapinta-ala", "unit": "m²", "default": 12, "step": 1},
+        {"id": "paksuus_seina", "label": "Tasoitepaksuus – seinät", "unit": "mm", "default": 3, "step": 1},
+        {"id": "paksuus_lattia", "label": "Tasoitepaksuus – lattia", "unit": "mm", "default": 5, "step": 1},
+        {"id": "hukka", "label": "Hukkaprosentti", "unit": "%", "default": 10, "step": 1}
+      ],
+      "materials": [
+        {"name": "Ardex 950 seinätasoite (1,5 kg/m²/mm)", "formula": "seinaala * (1 + hukka/100) * paksuus_seina * 1.5", "unit": "kg", "pack": 25, "pack_unit": "kg säkki"},
+        {"name": "Fescon WTT seinätasoite (1,2 kg/m²/mm)", "formula": "seinaala * (1 + hukka/100) * paksuus_seina * 1.2", "unit": "kg", "pack": 20, "pack_unit": "kg säkki"},
+        {"name": "Ardex K75 lattiatasoite (1,7 kg/m²/mm)", "formula": "lattiaala * (1 + hukka/100) * paksuus_lattia * 1.7", "unit": "kg", "pack": 25, "pack_unit": "kg säkki"},
+        {"name": "Fescon LT 4000 lattiatasoite (1,8 kg/m²/mm)", "formula": "lattiaala * (1 + hukka/100) * paksuus_lattia * 1.8", "unit": "kg", "pack": 25, "pack_unit": "kg säkki"}
+      ]
+    }
+  ]
+}
